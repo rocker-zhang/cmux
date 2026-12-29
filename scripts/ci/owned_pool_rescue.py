@@ -679,6 +679,7 @@ UNRESCUED_WORKFLOW_PATHS = {
     ".github/workflows/cmux-next-head-compile.yml": _GATEWAY_ONLY,
     ".github/workflows/cmux-next-ios-energy-nightly.yml": _GATEWAY_ONLY,
     ".github/workflows/cmux-next-ios-keyboard-motion.yml": _GATEWAY_ONLY,
+    ".github/workflows/cmux-next-ios-verify-auto.yml": _MAC_GATEWAY_ONLY,  # verify-fleet
     ".github/workflows/cmux-next-iphone-clips.yml": _GATEWAY_ONLY,
     ".github/workflows/cmux-next-perf-bench.yml": _GATEWAY_ONLY,
     ".github/workflows/cmux-next-split-table.yml": _GATEWAY_ONLY,
