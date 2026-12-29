@@ -862,6 +862,14 @@ def main(argv: Sequence[str] | None = None, env: Mapping[str, str] | None = None
                        jobs=jobs, env=env, fork=head != repository and not trusted_fork,
                        wait_owned=wait_on_owned(env, head=head, repository=repository)))
     values = write_outputs(choice, jobs, env.get("GITHUB_OUTPUT"), env)
+    # A fork of the repository has no Blacksmith runners: a job sent there stays queued.
+    # Without these labels the test jobs take the hosted runner that compile admission used.
+    if env.get("GITHUB_REPOSITORY_OWNER", "manaflow-ai") != "manaflow-ai":
+        hosted = {"retry_runner": "", "shard_runner": ""}
+        values = {**values, **hosted}
+        if env.get("GITHUB_OUTPUT"):
+            with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+                handle.writelines(f"{key}={value}\n" for key, value in hosted.items())
     for key, value in values.items():
         print(f"{key}={value}")
     print(f"Selected {choice.label}: {choice.reason}", file=sys.stderr)
